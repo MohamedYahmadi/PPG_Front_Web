@@ -1,0 +1,82 @@
+import React, { useState } from 'react';
+import { useGetWalletsQuery } from '../../store/api';
+import { Card, CardContent, CardHeader } from '../../components/ui/Card';
+import { Badge } from '../../components/ui/Badge';
+import { Input } from '../../components/ui/Input';
+import { Button } from '../../components/ui/Button';
+import { Search, Filter, MoreHorizontal, Wallet, Lock, Unlock } from 'lucide-react';
+import { formatCurrency } from '../../core/utils';
+
+const WalletList = () => {
+  const { data: walletsData, isLoading } = useGetWalletsQuery();
+  const [searchTerm, setSearchTerm] = useState('');
+
+  // Dummy fallback data
+  const wallets = walletsData || [
+    { id: 'WAL-101', user: 'Ben H.', balance: 120.50, status: 'ACTIVE', last_activity: '2023-10-12T14:30:00Z' },
+    { id: 'WAL-102', user: 'Sami B.', balance: 15.00, status: 'FROZEN', last_activity: '2023-10-11T09:15:00Z' },
+    { id: 'WAL-103', user: 'Anis T.', balance: 450.00, status: 'ACTIVE', last_activity: '2023-10-10T16:45:00Z' },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Gestion des Wallets</h1>
+          <p className="text-muted-foreground text-sm">Portefeuilles passagers, recharges et gels.</p>
+        </div>
+      </div>
+
+      <Card>
+        <CardHeader className="py-4">
+          <div className="flex justify-between">
+            <div className="relative max-w-sm w-full">
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Input placeholder="Rechercher un wallet..." className="pl-9" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+            </div>
+            <Button variant="outline"><Filter className="w-4 h-4 mr-2" /> Filtres</Button>
+          </div>
+        </CardHeader>
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-muted/50 text-muted-foreground">
+                <tr>
+                  <th className="px-6 py-3 font-medium">Wallet ID</th>
+                  <th className="px-6 py-3 font-medium">Utilisateur</th>
+                  <th className="px-6 py-3 font-medium">Solde</th>
+                  <th className="px-6 py-3 font-medium">Statut</th>
+                  <th className="px-6 py-3 font-medium text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {wallets.map((wallet) => (
+                  <tr key={wallet.id} className="hover:bg-muted/50 transition-colors">
+                    <td className="px-6 py-4 font-medium flex items-center gap-2"><Wallet className="w-4 h-4 text-blue-500"/> {wallet.id}</td>
+                    <td className="px-6 py-4">{wallet.user}</td>
+                    <td className="px-6 py-4 font-bold">{formatCurrency(wallet.balance)}</td>
+                    <td className="px-6 py-4">
+                      {wallet.status === 'ACTIVE' ? <Badge variant="success">Actif</Badge> : <Badge variant="destructive">Gelé</Badge>}
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <div className="flex justify-end gap-2">
+                        {wallet.status === 'ACTIVE' ? (
+                            <Button variant="ghost" size="icon" className="text-red-500"><Lock className="w-4 h-4"/></Button>
+                        ) : (
+                            <Button variant="ghost" size="icon" className="text-green-500"><Unlock className="w-4 h-4"/></Button>
+                        )}
+                        <Button variant="ghost" size="icon"><MoreHorizontal className="w-4 h-4" /></Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default WalletList;
