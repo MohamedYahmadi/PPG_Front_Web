@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { Bus, Navigation, AlertCircle } from 'lucide-react';
+import { useGetLiveFleetQuery } from '../../store/api';
 
 // Configuration de l'icône personnalisée Leaflet
 const customIcon = new L.Icon({
@@ -25,15 +26,13 @@ const alertIcon = new L.Icon({
   shadowSize: [41, 41]
 });
 
-// Données fictives pour la démo
-const vehicles = [
-  { id: 'BUS-001', line: 'Ligne A', status: 'ACTIVE', lat: 36.8065, lng: 10.1815, speed: 45, driver: 'Ahmed M.' },
-  { id: 'BUS-002', line: 'Ligne B', status: 'DELAYED', lat: 36.8165, lng: 10.1915, speed: 12, driver: 'Sami K.' },
-  { id: 'BUS-003', line: 'Ligne A', status: 'INCIDENT', lat: 36.7965, lng: 10.1715, speed: 0, driver: 'Mourad F.' },
-];
-
 const LiveFleetMap = () => {
+  const { data: vehicles, isLoading } = useGetLiveFleetQuery(undefined, {
+    pollingInterval: 5000, // Refresh every 5 seconds for "live" effect
+  });
   const [selectedVehicle, setSelectedVehicle] = useState(null);
+
+  if (isLoading) return <div className="p-8 text-center">Initialisation du tracking temps réel...</div>;
 
   return (
     <div className="space-y-4 h-[calc(100vh-8rem)] flex flex-col">
@@ -43,9 +42,9 @@ const LiveFleetMap = () => {
           <p className="text-muted-foreground text-sm">Supervision en temps réel des véhicules (WebSockets)</p>
         </div>
         <div className="flex gap-2">
-          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-blue-500 mr-2"></span>Actif (12)</Badge>
-          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-yellow-500 mr-2"></span>Retard (3)</Badge>
-          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-red-500 mr-2"></span>Incident (1)</Badge>
+          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-blue-500 mr-2"></span>En Route ({vehicles?.filter(v => v.status === 'IN_PROGRESS').length || 0})</Badge>
+          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-yellow-500 mr-2"></span>Retard (0)</Badge>
+          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-red-500 mr-2"></span>Incident (0)</Badge>
         </div>
       </div>
 
@@ -56,7 +55,7 @@ const LiveFleetMap = () => {
               url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
             />
-            {vehicles.map((v) => (
+            {vehicles?.map((v) => (
               <Marker 
                 key={v.id} 
                 position={[v.lat, v.lng]} 
@@ -64,7 +63,7 @@ const LiveFleetMap = () => {
                 eventHandlers={{ click: () => setSelectedVehicle(v) }}
               >
                 <Popup>
-                  <div className="font-semibold">{v.id} - {v.line}</div>
+                  <div className="font-semibold">{v.fleet_id} - {v.line}</div>
                   <div className="text-sm text-gray-500">{v.speed} km/h</div>
                 </Popup>
               </Marker>
@@ -80,7 +79,7 @@ const LiveFleetMap = () => {
                 <div>
                   <CardTitle className="flex items-center gap-2">
                     <Bus className="w-5 h-5 text-primary" />
-                    {selectedVehicle.id}
+                    {selectedVehicle.fleet_id}
                   </CardTitle>
                   <p className="text-sm text-muted-foreground mt-1">{selectedVehicle.line}</p>
                 </div>

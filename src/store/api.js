@@ -68,6 +68,19 @@ export const sitpApi = createApi({
       invalidatesTags: ['User'],
     }),
 
+    getMe: builder.query({
+      query: () => '/auth/me/',
+      providesTags: ['Me'],
+    }),
+    updateMe: builder.mutation({
+      query: (body) => ({
+        url: '/auth/me/',
+        method: 'PATCH',
+        body,
+      }),
+      invalidatesTags: ['Me'],
+    }),
+
     getStations: builder.query({
       query: () => '/transit/stations/',
       providesTags: ['Station'],
@@ -95,6 +108,97 @@ export const sitpApi = createApi({
       }),
       invalidatesTags: ['Station'],
     }),
+
+    getLines: builder.query({
+      query: () => '/transit/lines/',
+      providesTags: ['Line'],
+    }),
+    createLine: builder.mutation({
+      query: (body) => ({
+        url: '/transit/lines/',
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Line'],
+    }),
+    updateLine: builder.mutation({
+      query: ({ id, ...body }) => ({
+        url: `/transit/lines/${id}/`,
+        method: 'PUT',
+        body,
+      }),
+      invalidatesTags: ['Line'],
+    }),
+    deleteLine: builder.mutation({
+      query: (id) => ({
+        url: `/transit/lines/${id}/`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Line'],
+    }),
+
+    getRoutes: builder.query({
+      query: () => '/transit/routes/',
+      providesTags: ['Route'],
+    }),
+    createRoute: builder.mutation({
+      query: (body) => ({
+        url: '/transit/routes/',
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Route'],
+    }),
+    updateRoute: builder.mutation({
+      query: ({ id, ...body }) => ({
+        url: `/transit/routes/${id}/`,
+        method: 'PUT',
+        body,
+      }),
+      invalidatesTags: ['Route'],
+    }),
+    deleteRoute: builder.mutation({
+      query: (id) => ({
+        url: `/transit/routes/${id}/`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Route'],
+    }),
+
+    getNotifications: builder.query({
+      query: () => '/notifications/',
+      providesTags: ['Notification'],
+    }),
+    sendBroadcastNotification: builder.mutation({
+      query: (body) => ({
+        url: '/notifications/broadcast/',
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Notification'],
+    }),
+
+    getSettings: builder.query({
+      query: () => '/admin/settings/',
+      providesTags: ['Setting'],
+    }),
+    updateSetting: builder.mutation({
+      query: ({ id, ...body }) => ({
+        url: `/admin/settings/${id}/`,
+        method: 'PATCH',
+        body,
+      }),
+      invalidatesTags: ['Setting'],
+    }),
+
+    getFraudAlerts: builder.query({
+      query: () => '/transit/fraud/alerts/',
+      providesTags: ['FraudAlert'],
+    }),
+
+    getLiveFleet: builder.query({
+      query: () => '/transit/live-fleet/',
+    }),
   }),
 });
 
@@ -107,8 +211,24 @@ export const {
   useCreateUserMutation,
   useUpdateUserMutation,
   useDeleteUserMutation,
+  useGetMeQuery,
+  useUpdateMeMutation,
   useGetStationsQuery,
   useCreateStationMutation,
   useUpdateStationMutation,
   useDeleteStationMutation,
+  useGetLinesQuery,
+  useCreateLineMutation,
+  useUpdateLineMutation,
+  useDeleteLineMutation,
+  useGetRoutesQuery,
+  useCreateRouteMutation,
+  useUpdateRouteMutation,
+  useDeleteRouteMutation,
+  useGetNotificationsQuery,
+  useSendBroadcastNotificationMutation,
+  useGetSettingsQuery,
+  useUpdateSettingMutation,
+  useGetFraudAlertsQuery,
+  useGetLiveFleetQuery,
 } = sitpApi;

@@ -11,12 +11,13 @@ const WalletList = () => {
   const { data: walletsData, isLoading } = useGetWalletsQuery();
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Dummy fallback data
-  const wallets = walletsData || [
-    { id: 'WAL-101', user: 'Ben H.', balance: 120.50, status: 'ACTIVE', last_activity: '2023-10-12T14:30:00Z' },
-    { id: 'WAL-102', user: 'Sami B.', balance: 15.00, status: 'FROZEN', last_activity: '2023-10-11T09:15:00Z' },
-    { id: 'WAL-103', user: 'Anis T.', balance: 450.00, status: 'ACTIVE', last_activity: '2023-10-10T16:45:00Z' },
-  ];
+  if (isLoading) return <div className="p-8 text-center">Chargement des portefeuilles...</div>;
+
+  const walletsList = Array.isArray(walletsData) ? walletsData : (walletsData?.results || []);
+  const wallets = walletsList.filter(w => 
+    w.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    w.passenger_phone?.includes(searchTerm)
+  );
 
   return (
     <div className="space-y-6">
@@ -52,11 +53,13 @@ const WalletList = () => {
               <tbody className="divide-y divide-border">
                 {wallets.map((wallet) => (
                   <tr key={wallet.id} className="hover:bg-muted/50 transition-colors">
-                    <td className="px-6 py-4 font-medium flex items-center gap-2"><Wallet className="w-4 h-4 text-blue-500"/> {wallet.id}</td>
-                    <td className="px-6 py-4">{wallet.user}</td>
+                    <td className="px-6 py-4 font-medium flex items-center gap-2 text-xs">
+                        <Wallet className="w-4 h-4 text-blue-500"/> {wallet.id}
+                    </td>
+                    <td className="px-6 py-4">{wallet.passenger_phone}</td>
                     <td className="px-6 py-4 font-bold">{formatCurrency(wallet.balance)}</td>
                     <td className="px-6 py-4">
-                      {wallet.status === 'ACTIVE' ? <Badge variant="success">Actif</Badge> : <Badge variant="destructive">Gelé</Badge>}
+                      {wallet.status !== 'FROZEN' ? <Badge variant="success">Actif</Badge> : <Badge variant="destructive">Gelé</Badge>}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex justify-end gap-2">

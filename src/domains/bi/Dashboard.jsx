@@ -30,26 +30,15 @@ const DashboardPage = () => {
     const metrics = data?.metrics || {
         total_tickets_sold: 0,
         total_recharge_revenue_tnd: 0,
-        active_fraud_alerts: 0
+        active_fraud_alerts: 0,
+        active_passengers: 0,
+        revenue_growth: 0,
+        tickets_growth: 0,
+        passengers_growth: 0
     };
 
-    // Dummy data for charts to make it look premium as requested
-    const revenueData = [
-        { name: 'Lun', value: 4000 },
-        { name: 'Mar', value: 3000 },
-        { name: 'Mer', value: 2000 },
-        { name: 'Jeu', value: 2780 },
-        { name: 'Ven', value: 1890 },
-        { name: 'Sam', value: 2390 },
-        { name: 'Dim', value: 3490 },
-    ];
-
-    const fraudData = [
-        { name: 'Ligne A', value: 400 },
-        { name: 'Ligne B', value: 300 },
-        { name: 'Ligne C', value: 300 },
-        { name: 'Ligne D', value: 200 },
-    ];
+    const revenueData = data?.revenue_history || [];
+    const fraudData = data?.fraud_by_line || [];
 
     return (
         <div className="space-y-6">
@@ -71,8 +60,9 @@ const DashboardPage = () => {
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{formatCurrency(metrics.total_recharge_revenue_tnd)}</div>
-                        <p className="text-xs text-muted-foreground mt-1 flex items-center text-green-600">
-                            <TrendingUp className="w-3 h-3 mr-1"/> +20.1% depuis le mois dernier
+                        <p className={`text-xs mt-1 flex items-center ${metrics.revenue_growth >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                            <TrendingUp className={`w-3 h-3 mr-1 ${metrics.revenue_growth < 0 ? 'rotate-180' : ''}`}/> 
+                            {metrics.revenue_growth}% depuis le mois dernier
                         </p>
                     </CardContent>
                 </Card>
@@ -85,7 +75,7 @@ const DashboardPage = () => {
                     <CardContent>
                         <div className="text-2xl font-bold">+{metrics.total_tickets_sold}</div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            +180.1% depuis le mois dernier
+                            +{metrics.tickets_growth}% depuis le mois dernier
                         </p>
                     </CardContent>
                 </Card>
@@ -109,9 +99,9 @@ const DashboardPage = () => {
                         <Users className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">+12,234</div>
+                        <div className="text-2xl font-bold">+{metrics.active_passengers}</div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            +19% depuis le mois dernier
+                            +{metrics.passengers_growth}% depuis le mois dernier
                         </p>
                     </CardContent>
                 </Card>

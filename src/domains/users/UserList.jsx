@@ -65,7 +65,8 @@ const UserList = () => {
     }
   };
 
-  const filteredUsers = users?.filter(u => u.phone_number.includes(searchTerm)) || [];
+  const userList = Array.isArray(users) ? users : (users?.results || []);
+  const filteredUsers = userList.filter(u => u.phone_number.includes(searchTerm));
 
   return (
     <div className="space-y-6">

@@ -11,21 +11,24 @@ const FinesList = () => {
   const { data: fines, isLoading } = useGetFinesQuery();
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Dummy data if API is not yet returning fines
-  const mockFines = fines || [
-    { id: 'F-2023-001', passenger: 'Ben H.', amount: 50, date: '2023-10-12T14:30:00Z', status: 'UNPAID', reason: 'Défaut de validation' },
-    { id: 'F-2023-002', passenger: 'Sami B.', amount: 100, date: '2023-10-11T09:15:00Z', status: 'DISPUTED', reason: 'Fraude suspectée' },
-    { id: 'F-2023-003', passenger: 'Anis T.', amount: 50, date: '2023-10-10T16:45:00Z', status: 'PAID', reason: 'Ticket expiré' },
-  ];
-
   const getStatusBadge = (status) => {
     switch(status) {
       case 'PAID': return <Badge variant="success">Payée</Badge>;
       case 'UNPAID': return <Badge variant="destructive">Impayée</Badge>;
       case 'DISPUTED': return <Badge variant="warning">En litige</Badge>;
+      case 'CANCELLED': return <Badge variant="outline">Annulée</Badge>;
       default: return <Badge>{status}</Badge>;
     }
   };
+
+  if (isLoading) return <div className="p-8 text-center">Chargement des infractions...</div>;
+
+  const finesList = Array.isArray(fines) ? fines : (fines?.results || []);
+  const filteredFines = finesList.filter(f => 
+    f.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    f.passenger_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    f.passenger_cin?.includes(searchTerm)
+  );
 
   return (
     <div className="space-y-6">
@@ -71,12 +74,15 @@ const FinesList = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {mockFines.map((fine) => (
+                {filteredFines.map((fine) => (
                   <tr key={fine.id} className="hover:bg-muted/50 transition-colors">
-                    <td className="px-6 py-4 font-medium">{fine.id}</td>
-                    <td className="px-6 py-4">{fine.passenger}</td>
+                    <td className="px-6 py-4 font-medium text-xs">{fine.id}</td>
+                    <td className="px-6 py-4">
+                        <div className="font-medium">{fine.passenger_name || 'Inconnu'}</div>
+                        <div className="text-xs text-muted-foreground">CIN: {fine.passenger_cin}</div>
+                    </td>
                     <td className="px-6 py-4 text-muted-foreground">{fine.reason}</td>
-                    <td className="px-6 py-4">{formatDate(fine.date)}</td>
+                    <td className="px-6 py-4">{formatDate(fine.issued_at)}</td>
                     <td className="px-6 py-4 font-medium">{formatCurrency(fine.amount)}</td>
                     <td className="px-6 py-4">{getStatusBadge(fine.status)}</td>
                     <td className="px-6 py-4 text-right">
@@ -100,7 +106,7 @@ const FinesList = () => {
                 ))}
               </tbody>
             </table>
-            {mockFines.length === 0 && (
+            {filteredFines.length === 0 && (
               <div className="p-8 text-center text-muted-foreground">
                 Aucune infraction trouvée.
               </div>
