@@ -1,16 +1,24 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Map, FileText, Wallet, Users, Home, AlertTriangle, Bell, Settings } from 'lucide-react';
+import { LayoutDashboard, Map, FileText, Wallet, Users, Home, AlertTriangle, Bell, Settings, Truck, GitBranch, Calendar, Clock, DollarSign, FileSpreadsheet, ShieldAlert } from 'lucide-react';
 import { cn } from '../../core/utils';
 
 const navItems = [
   { name: 'Dashboard BI', path: '/dashboard', icon: LayoutDashboard },
   { name: 'Live Fleet Map', path: '/dashboard/map', icon: Map },
-  { name: 'Gestion Infractions', path: '/dashboard/fines', icon: FileText },
+  { name: 'Gestion Trajets', path: '/dashboard/trips', icon: GitBranch },
+  { name: 'Véhicules', path: '/dashboard/vehicles', icon: Truck },
+  { name: 'Stations & Routes', path: '/dashboard/stations', icon: Home },
+  { name: 'Horaires', path: '/dashboard/schedules', icon: Clock },
+  { name: 'Correspondances', path: '/dashboard/connections', icon: Calendar },
+  { name: 'Abonnements', path: '/dashboard/subscriptions', icon: Clock },
+  { name: 'Grille Tarifaire', path: '/dashboard/fares', icon: DollarSign },
+  { name: 'Infractions', path: '/dashboard/fines', icon: FileText },
   { name: 'Wallets', path: '/dashboard/wallets', icon: Wallet },
   { name: 'Utilisateurs', path: '/dashboard/users', icon: Users },
-  { name: 'Stations & Routes', path: '/dashboard/stations', icon: Home },
+  { name: 'Incidents', path: '/dashboard/incidents', icon: ShieldAlert },
   { name: 'Fraud Center', path: '/dashboard/fraud', icon: AlertTriangle },
+  { name: 'Factures', path: '/dashboard/invoices', icon: FileSpreadsheet },
   { name: 'Notifications', path: '/dashboard/notifications', icon: Bell },
   { name: 'Paramètres', path: '/dashboard/settings', icon: Settings },
 ];
@@ -34,14 +42,14 @@ const Sidebar = () => {
               end={item.path === '/dashboard'}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                  "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                 )
               }
             >
-              <Icon className="w-5 h-5" />
+              <Icon className="w-5 h-5 shrink-0" />
               {item.name}
             </NavLink>
           );

@@ -4,10 +4,9 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
-import { Bus, Navigation, AlertCircle } from 'lucide-react';
+import { Bus, Navigation, AlertCircle, Clock } from 'lucide-react';
 import { useGetLiveFleetQuery } from '../../store/api';
 
-// Configuration de l'icône personnalisée Leaflet
 const customIcon = new L.Icon({
   iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
@@ -28,23 +27,26 @@ const alertIcon = new L.Icon({
 
 const LiveFleetMap = () => {
   const { data: vehicles, isLoading } = useGetLiveFleetQuery(undefined, {
-    pollingInterval: 5000, // Refresh every 5 seconds for "live" effect
+    pollingInterval: 5000,
   });
   const [selectedVehicle, setSelectedVehicle] = useState(null);
 
   if (isLoading) return <div className="p-8 text-center">Initialisation du tracking temps réel...</div>;
+
+  const vehicleList = Array.isArray(vehicles) ? vehicles : (vehicles?.results || []);
+  const inProgressCount = vehicleList.filter(v => v.status === 'IN_PROGRESS' || v.status === 'ACTIVE').length;
 
   return (
     <div className="space-y-4 h-[calc(100vh-8rem)] flex flex-col">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Live Fleet Map</h1>
-          <p className="text-muted-foreground text-sm">Supervision en temps réel des véhicules (WebSockets)</p>
+          <p className="text-muted-foreground text-sm">Supervision en temps réel des véhicules (WebSockets + REST)</p>
         </div>
         <div className="flex gap-2">
-          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-blue-500 mr-2"></span>En Route ({vehicles?.filter(v => v.status === 'IN_PROGRESS').length || 0})</Badge>
-          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-yellow-500 mr-2"></span>Retard (0)</Badge>
-          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-red-500 mr-2"></span>Incident (0)</Badge>
+          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-blue-500 mr-2 inline-block"></span>En Route ({inProgressCount})</Badge>
+          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-yellow-500 mr-2 inline-block"></span>Retard (0)</Badge>
+          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-red-500 mr-2 inline-block"></span>Incident (0)</Badge>
         </div>
       </div>
 
@@ -55,7 +57,7 @@ const LiveFleetMap = () => {
               url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
             />
-            {vehicles?.map((v) => (
+            {vehicleList.filter(v => v.lat && v.lng).map((v) => (
               <Marker 
                 key={v.id} 
                 position={[v.lat, v.lng]} 
@@ -63,15 +65,15 @@ const LiveFleetMap = () => {
                 eventHandlers={{ click: () => setSelectedVehicle(v) }}
               >
                 <Popup>
-                  <div className="font-semibold">{v.fleet_id} - {v.line}</div>
-                  <div className="text-sm text-gray-500">{v.speed} km/h</div>
+                  <div className="font-semibold">{v.fleet_id || v.plate_number} - {v.line || ''}</div>
+                  <div className="text-sm text-gray-500">{v.speed || 0} km/h</div>
+                  <div className="text-xs text-gray-400">Trajet: {v.route_name || ''}</div>
                 </Popup>
               </Marker>
             ))}
           </MapContainer>
         </div>
 
-        {/* Sidebar pour les détails du véhicule (Drawer style) */}
         {selectedVehicle && (
           <Card className="w-80 flex flex-col overflow-y-auto">
             <CardHeader className="bg-muted/50 border-b">
@@ -79,12 +81,12 @@ const LiveFleetMap = () => {
                 <div>
                   <CardTitle className="flex items-center gap-2">
                     <Bus className="w-5 h-5 text-primary" />
-                    {selectedVehicle.fleet_id}
+                    {selectedVehicle.fleet_id || selectedVehicle.plate_number}
                   </CardTitle>
                   <p className="text-sm text-muted-foreground mt-1">{selectedVehicle.line}</p>
                 </div>
                 <Badge variant={
-                  selectedVehicle.status === 'ACTIVE' ? 'success' : 
+                  selectedVehicle.status === 'ACTIVE' || selectedVehicle.status === 'IN_PROGRESS' ? 'success' : 
                   selectedVehicle.status === 'INCIDENT' ? 'destructive' : 'warning'
                 }>
                   {selectedVehicle.status}
@@ -94,15 +96,19 @@ const LiveFleetMap = () => {
             <CardContent className="p-4 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Vitesse Actuelle</p>
+                  <p className="text-xs text-muted-foreground mb-1">Vitesse</p>
                   <p className="font-semibold flex items-center gap-1">
-                    <Navigation className="w-4 h-4 text-blue-500" /> {selectedVehicle.speed} km/h
+                    <Navigation className="w-4 h-4 text-blue-500" /> {selectedVehicle.speed || 0} km/h
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Chauffeur</p>
-                  <p className="font-semibold">{selectedVehicle.driver}</p>
+                  <p className="text-xs text-muted-foreground mb-1">Conducteur</p>
+                  <p className="font-semibold">{selectedVehicle.driver || selectedVehicle.driver_id || 'N/A'}</p>
                 </div>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground mb-1">Trajet</p>
+                <p className="font-semibold">{selectedVehicle.route_name || 'N/A'}</p>
               </div>
 
               {selectedVehicle.status === 'INCIDENT' && (
@@ -111,7 +117,7 @@ const LiveFleetMap = () => {
                     <AlertCircle className="w-4 h-4" /> Alerte Détectée
                   </p>
                   <p className="text-xs text-destructive/80">
-                    Le véhicule a signalé une panne moteur. Équipe de maintenance notifiée.
+                    Incident signalé. Équipe de maintenance notifiée.
                   </p>
                 </div>
               )}

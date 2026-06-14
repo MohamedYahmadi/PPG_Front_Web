@@ -1,29 +1,37 @@
 import React, { useState } from 'react';
-import { useGetNotificationsQuery, useSendBroadcastNotificationMutation } from '../../store/api';
+import { useGetNotificationsQuery, useSendBroadcastNotificationMutation, useMarkAllNotificationsReadMutation } from '../../store/api';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
-import { Bell, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Bell, Send, CheckCircle2, AlertCircle, CheckCheck } from 'lucide-react';
 
 const NotificationsPage = () => {
   const { data: notificationsData, isLoading } = useGetNotificationsQuery();
-  const notifications = Array.isArray(notificationsData) ? notificationsData : (notificationsData?.results || []);
-  
   const [sendBroadcast] = useSendBroadcastNotificationMutation();
-  
-  const [formData, setFormData] = useState({ title: '', message: '' });
+  const [markAllRead] = useMarkAllNotificationsReadMutation();
+
+  const notifications = Array.isArray(notificationsData) ? notificationsData : (notificationsData?.results || []);
+  const [formData, setFormData] = useState({ title: '', body: '' });
   const [status, setStatus] = useState(null);
 
   const handleSend = async (e) => {
     e.preventDefault();
     try {
-      await sendBroadcast(formData).unwrap();
-      setFormData({ title: '', message: '' });
+      await sendBroadcast({ title: formData.title, body: formData.body, notification_type: 'BROADCAST' }).unwrap();
+      setFormData({ title: '', body: '' });
       setStatus({ type: 'success', message: 'Notification envoyée avec succès !' });
       setTimeout(() => setStatus(null), 3000);
     } catch (error) {
-      setStatus({ type: 'error', message: 'Erreur lors de l\'envoi.' });
+      setStatus({ type: 'error', message: "Erreur lors de l'envoi." });
+    }
+  };
+
+  const handleMarkAllRead = async () => {
+    try {
+      await markAllRead().unwrap();
+    } catch (error) {
+      console.error('Erreur marquage lecture:', error);
     }
   };
 
@@ -34,10 +42,12 @@ const NotificationsPage = () => {
           <h1 className="text-2xl font-bold tracking-tight">Centre de Notifications</h1>
           <p className="text-muted-foreground text-sm">Gérez les communications avec les utilisateurs.</p>
         </div>
+        <Button variant="outline" onClick={handleMarkAllRead} className="flex items-center gap-2">
+          <CheckCheck className="w-4 h-4" /> Tout marquer lu
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Send Broadcast */}
         <Card className="lg:col-span-1 h-fit">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -62,8 +72,8 @@ const NotificationsPage = () => {
                   className="flex min-h-[100px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="Contenu du message..."
                   required
-                  value={formData.message}
-                  onChange={e => setFormData({...formData, message: e.target.value})}
+                  value={formData.body}
+                  onChange={e => setFormData({...formData, body: e.target.value})}
                 />
               </div>
               {status && (
@@ -77,11 +87,10 @@ const NotificationsPage = () => {
           </CardContent>
         </Card>
 
-        {/* History */}
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Bell className="w-5 h-5 text-primary" /> Historique des diffusions
+              <Bell className="w-5 h-5 text-primary" /> Historique des notifications
             </CardTitle>
             <CardDescription>Messages envoyés précédemment via la plateforme.</CardDescription>
           </CardHeader>
@@ -90,20 +99,23 @@ const NotificationsPage = () => {
               {isLoading ? (
                 <p className="text-center py-8 text-muted-foreground">Chargement...</p>
               ) : (
-                notifications?.map(notif => (
+                notifications.map(notif => (
                   <div key={notif.id} className="p-4 border border-border rounded-lg hover:bg-muted/30 transition-colors">
                     <div className="flex justify-between items-start mb-2">
                       <h4 className="font-semibold text-primary">{notif.title}</h4>
-                      <Badge variant="outline">{new Date(notif.created_at).toLocaleDateString()}</Badge>
+                      <Badge variant={notif.is_read ? 'outline' : 'default'}>
+                        {notif.notification_type}
+                      </Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground">{notif.message}</p>
+                    <p className="text-sm text-muted-foreground">{notif.body || notif.message}</p>
                     <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-                      <CheckCircle2 className="w-3 h-3 text-green-500" /> Envoyé à tous les utilisateurs actifs
+                      <CheckCircle2 className="w-3 h-3 text-green-500" /> 
+                      {new Date(notif.created_at).toLocaleString('fr-FR')}
                     </div>
                   </div>
                 ))
               )}
-              {notifications?.length === 0 && (
+              {notifications.length === 0 && (
                 <p className="text-center py-8 text-muted-foreground">Aucune notification envoyée.</p>
               )}
             </div>

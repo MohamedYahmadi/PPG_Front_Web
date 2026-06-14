@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useGetFinesQuery } from '../../store/api';
-import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Card';
+import { useGetFinesQuery, useResolveDisputeMutation } from '../../store/api';
+import { Card, CardContent, CardHeader } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -9,6 +9,7 @@ import { formatDate, formatCurrency } from '../../core/utils';
 
 const FinesList = () => {
   const { data: fines, isLoading } = useGetFinesQuery();
+  const [resolveDispute] = useResolveDisputeMutation();
   const [searchTerm, setSearchTerm] = useState('');
 
   const getStatusBadge = (status) => {
@@ -21,13 +22,21 @@ const FinesList = () => {
     }
   };
 
+  const handleResolve = async (fineId, action) => {
+    try {
+      await resolveDispute({ disputeId: fineId, action }).unwrap();
+    } catch (error) {
+      console.error('Erreur résolution litige:', error);
+    }
+  };
+
   if (isLoading) return <div className="p-8 text-center">Chargement des infractions...</div>;
 
   const finesList = Array.isArray(fines) ? fines : (fines?.results || []);
   const filteredFines = finesList.filter(f => 
-    f.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    f.passenger_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    f.passenger_cin?.includes(searchTerm)
+    (f.id?.toLowerCase() || '').includes(searchTerm.toLowerCase()) || 
+    (f.passenger_name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (f.passenger_cin || '').includes(searchTerm)
   );
 
   return (
@@ -37,9 +46,7 @@ const FinesList = () => {
           <h1 className="text-2xl font-bold tracking-tight">Gestion des Infractions</h1>
           <p className="text-muted-foreground text-sm">Liste des amendes et gestion des litiges passagers.</p>
         </div>
-        <div className="flex gap-2">
-          <Button className="flex items-center gap-2"><FileText className="w-4 h-4" /> Exporter CSV</Button>
-        </div>
+        <Button className="flex items-center gap-2"><FileText className="w-4 h-4" /> Exporter CSV</Button>
       </div>
 
       <Card>
@@ -89,10 +96,12 @@ const FinesList = () => {
                       <div className="flex items-center justify-end gap-2">
                         {fine.status === 'DISPUTED' && (
                           <>
-                            <Button variant="ghost" size="icon" className="text-green-600 hover:text-green-700 hover:bg-green-50" title="Approuver">
+                            <Button variant="ghost" size="icon" className="text-green-600 hover:text-green-700 hover:bg-green-50" title="Approuver"
+                              onClick={() => handleResolve(fine.id, 'accept')}>
                               <CheckCircle className="w-4 h-4" />
                             </Button>
-                            <Button variant="ghost" size="icon" className="text-red-600 hover:text-red-700 hover:bg-red-50" title="Rejeter">
+                            <Button variant="ghost" size="icon" className="text-red-600 hover:text-red-700 hover:bg-red-50" title="Rejeter"
+                              onClick={() => handleResolve(fine.id, 'reject')}>
                               <XCircle className="w-4 h-4" />
                             </Button>
                           </>

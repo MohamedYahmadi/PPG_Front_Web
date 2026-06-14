@@ -15,9 +15,13 @@ const WalletList = () => {
 
   const walletsList = Array.isArray(walletsData) ? walletsData : (walletsData?.results || []);
   const wallets = walletsList.filter(w => 
-    w.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    w.passenger_phone?.includes(searchTerm)
+    (w.id || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
+    (w.passenger_phone || '').includes(searchTerm)
   );
+
+  const handleToggleLock = (walletId, currentStatus) => {
+    alert(`Fonctionnalité de ${currentStatus === 'ACTIVE' ? 'gel' : 'déblocage'} du wallet à implémenter avec l'API backend.`);
+  };
 
   return (
     <div className="space-y-6">
@@ -63,10 +67,14 @@ const WalletList = () => {
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex justify-end gap-2">
-                        {wallet.status === 'ACTIVE' ? (
-                            <Button variant="ghost" size="icon" className="text-red-500"><Lock className="w-4 h-4"/></Button>
+                        {wallet.status === 'FROZEN' ? (
+                            <Button variant="ghost" size="icon" className="text-green-500" onClick={() => handleToggleLock(wallet.id, wallet.status)} title="Débloquer">
+                              <Unlock className="w-4 h-4"/>
+                            </Button>
                         ) : (
-                            <Button variant="ghost" size="icon" className="text-green-500"><Unlock className="w-4 h-4"/></Button>
+                            <Button variant="ghost" size="icon" className="text-red-500" onClick={() => handleToggleLock(wallet.id, wallet.status)} title="Geler">
+                              <Lock className="w-4 h-4"/>
+                            </Button>
                         )}
                         <Button variant="ghost" size="icon"><MoreHorizontal className="w-4 h-4" /></Button>
                       </div>
