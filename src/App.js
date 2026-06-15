@@ -14,8 +14,7 @@ import NotificationsPage from './domains/notifications/NotificationsPage';
 import FraudCenter from './domains/fraud/FraudCenter';
 import VehicleList from './domains/vehicles/VehicleList';
 import TripList from './domains/trips/TripList';
-import ScheduleList from './domains/schedules/ScheduleList';
-import ConnectionList from './domains/connections/ConnectionList';
+import ImportData from './domains/import/ImportData';
 import SubscriptionList from './domains/subscriptions/SubscriptionList';
 import FareList from './domains/fares/FareList';
 import InvoiceList from './domains/invoices/InvoiceList';
@@ -35,8 +34,7 @@ function App() {
             <Route path="trips" element={<TripList />} />
             <Route path="vehicles" element={<VehicleList />} />
             <Route path="stations" element={<StationList />} />
-            <Route path="schedules" element={<ScheduleList />} />
-            <Route path="connections" element={<ConnectionList />} />
+            <Route path="import" element={<ImportData />} />
             <Route path="subscriptions" element={<SubscriptionList />} />
             <Route path="fares" element={<FareList />} />
             <Route path="fines" element={<FinesList />} />

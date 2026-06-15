@@ -31,7 +31,7 @@ const LiveFleetMap = () => {
   });
   const [selectedVehicle, setSelectedVehicle] = useState(null);
 
-  if (isLoading) return <div className="p-8 text-center">Initialisation du tracking temps réel...</div>;
+  if (isLoading) return <div className="p-8 text-center">Initializing real-time tracking...</div>;
 
   const vehicleList = Array.isArray(vehicles) ? vehicles : (vehicles?.results || []);
   const inProgressCount = vehicleList.filter(v => v.status === 'IN_PROGRESS' || v.status === 'ACTIVE').length;
@@ -41,11 +41,11 @@ const LiveFleetMap = () => {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Live Fleet Map</h1>
-          <p className="text-muted-foreground text-sm">Supervision en temps réel des véhicules (WebSockets + REST)</p>
+          <p className="text-muted-foreground text-sm">Real-time vehicle monitoring (WebSockets + REST)</p>
         </div>
         <div className="flex gap-2">
-          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-blue-500 mr-2 inline-block"></span>En Route ({inProgressCount})</Badge>
-          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-yellow-500 mr-2 inline-block"></span>Retard (0)</Badge>
+          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-blue-500 mr-2 inline-block"></span>On Route ({inProgressCount})</Badge>
+          <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-yellow-500 mr-2 inline-block"></span>Delayed (0)</Badge>
           <Badge variant="outline" className="bg-white"><span className="w-2 h-2 rounded-full bg-red-500 mr-2 inline-block"></span>Incident (0)</Badge>
         </div>
       </div>
@@ -67,7 +67,7 @@ const LiveFleetMap = () => {
                 <Popup>
                   <div className="font-semibold">{v.fleet_id || v.plate_number} - {v.line || ''}</div>
                   <div className="text-sm text-gray-500">{v.speed || 0} km/h</div>
-                  <div className="text-xs text-gray-400">Trajet: {v.route_name || ''}</div>
+                  <div className="text-xs text-gray-400">Route: {v.route_name || ''}</div>
                 </Popup>
               </Marker>
             ))}
@@ -96,28 +96,28 @@ const LiveFleetMap = () => {
             <CardContent className="p-4 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Vitesse</p>
+                  <p className="text-xs text-muted-foreground mb-1">Speed</p>
                   <p className="font-semibold flex items-center gap-1">
                     <Navigation className="w-4 h-4 text-blue-500" /> {selectedVehicle.speed || 0} km/h
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Conducteur</p>
+                  <p className="text-xs text-muted-foreground mb-1">Driver</p>
                   <p className="font-semibold">{selectedVehicle.driver || selectedVehicle.driver_id || 'N/A'}</p>
                 </div>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground mb-1">Trajet</p>
+                <p className="text-xs text-muted-foreground mb-1">Route</p>
                 <p className="font-semibold">{selectedVehicle.route_name || 'N/A'}</p>
               </div>
 
               {selectedVehicle.status === 'INCIDENT' && (
                 <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3">
                   <p className="text-sm font-medium text-destructive flex items-center gap-1.5 mb-1">
-                    <AlertCircle className="w-4 h-4" /> Alerte Détectée
+                    <AlertCircle className="w-4 h-4" /> Alert Detected
                   </p>
                   <p className="text-xs text-destructive/80">
-                    Incident signalé. Équipe de maintenance notifiée.
+                    Incident reported. Maintenance team notified.
                   </p>
                 </div>
               )}

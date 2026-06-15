@@ -11,7 +11,7 @@ export function cn(...inputs) {
 }
 
 export function formatCurrency(amount) {
-  return new Intl.NumberFormat('fr-TN', {
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'TND',
   }).format(amount);
@@ -20,7 +20,7 @@ export function formatCurrency(amount) {
 export function formatDate(dateString) {
   if (!dateString) return '';
   const date = new Date(dateString);
-  return new Intl.DateTimeFormat('fr-TN', {
+  return new Intl.DateTimeFormat('en-US', {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(date);

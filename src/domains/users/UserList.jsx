@@ -42,17 +42,17 @@ const UserList = () => {
       }
       handleCloseModal();
     } catch (error) {
-      console.error('Erreur lors de la sauvegarde:', error);
-      alert('Erreur lors de la sauvegarde de l\'utilisateur.');
+      console.error('Error during save:', error);
+      alert('Error saving user.');
     }
   };
 
   const handleDelete = async (id) => {
-    if (window.confirm("Êtes-vous sûr de vouloir supprimer cet utilisateur ?")) {
+    if (window.confirm("Are you sure you want to delete this user?")) {
       try {
         await deleteUser(id).unwrap();
       } catch (error) {
-        console.error('Erreur de suppression:', error);
+        console.error('Error deleting:', error);
       }
     }
   };
@@ -61,7 +61,7 @@ const UserList = () => {
     try {
       await updateUser({ id: user.id, is_active: !user.is_active }).unwrap();
     } catch (error) {
-      console.error('Erreur modification statut:', error);
+      console.error('Error changing status:', error);
     }
   };
 
@@ -72,30 +72,30 @@ const UserList = () => {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Utilisateurs (RBAC)</h1>
-          <p className="text-muted-foreground text-sm">Gestion des passagers, chauffeurs et administrateurs.</p>
+          <h1 className="text-2xl font-bold tracking-tight">Users (RBAC)</h1>
+          <p className="text-muted-foreground text-sm">Manage passengers, drivers, and administrators.</p>
         </div>
-        <Button onClick={() => handleOpenModal()}><Plus className="w-4 h-4 mr-2" /> Nouvel Utilisateur</Button>
+        <Button onClick={() => handleOpenModal()}><Plus className="w-4 h-4 mr-2" /> New User</Button>
       </div>
 
       <Card>
         <CardHeader className="py-4">
           <div className="relative max-w-sm w-full">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Rechercher par téléphone..." className="pl-9" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+            <Input placeholder="Search by phone..." className="pl-9" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
           </div>
         </CardHeader>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             {isLoading ? (
-              <div className="p-8 text-center text-muted-foreground">Chargement...</div>
+              <div className="p-8 text-center text-muted-foreground">Loading...</div>
             ) : (
               <table className="w-full text-sm text-left">
                 <thead className="bg-muted/50 text-muted-foreground">
                   <tr>
-                    <th className="px-6 py-3 font-medium">Téléphone</th>
-                    <th className="px-6 py-3 font-medium">Rôle</th>
-                    <th className="px-6 py-3 font-medium">Statut</th>
+                    <th className="px-6 py-3 font-medium">Phone</th>
+                    <th className="px-6 py-3 font-medium">Role</th>
+                    <th className="px-6 py-3 font-medium">Status</th>
                     <th className="px-6 py-3 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
@@ -108,7 +108,7 @@ const UserList = () => {
                         {u.role !== 'SUPER_ADMIN' && <Badge variant="outline">{u.role}</Badge>}
                       </td>
                       <td className="px-6 py-4">
-                        {u.is_active ? <Badge variant="success">Actif</Badge> : <Badge variant="destructive">Suspendu</Badge>}
+                        {u.is_active ? <Badge variant="success">Active</Badge> : <Badge variant="destructive">Suspended</Badge>}
                       </td>
                       <td className="px-6 py-4 text-right">
                         <div className="flex justify-end gap-2">
@@ -134,11 +134,11 @@ const UserList = () => {
           <Card className="w-full max-w-md bg-background shadow-2xl">
             <form onSubmit={handleSubmit}>
               <CardHeader>
-                <h2 className="text-xl font-bold">{editingUser ? 'Modifier Utilisateur' : 'Créer Utilisateur'}</h2>
+                <h2 className="text-xl font-bold">{editingUser ? 'Edit User' : 'Create User'}</h2>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Numéro de téléphone</label>
+                  <label className="text-sm font-medium">Phone Number</label>
                   <Input 
                     required 
                     value={formData.phone_number} 
@@ -146,21 +146,21 @@ const UserList = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Rôle</label>
+                  <label className="text-sm font-medium">Role</label>
                   <select 
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background"
                     value={formData.role}
                     onChange={e => setFormData({...formData, role: e.target.value})}
                   >
-                    <option value="PASSENGER">Passager</option>
-                    <option value="DRIVER">Chauffeur</option>
-                    <option value="CONTROLLER">Contrôleur</option>
-                    <option value="ADMIN">Administrateur</option>
+                    <option value="PASSENGER">Passenger</option>
+                    <option value="DRIVER">Driver</option>
+                    <option value="CONTROLLER">Controller</option>
+                    <option value="ADMIN">Administrator</option>
                     <option value="SUPER_ADMIN">Super Admin</option>
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Mot de passe {editingUser && '(Laisser vide pour ne pas modifier)'}</label>
+                  <label className="text-sm font-medium">Password {editingUser && '(Leave empty to keep unchanged)'}</label>
                   <Input 
                     type="password" 
                     required={!editingUser} 
@@ -169,8 +169,8 @@ const UserList = () => {
                   />
                 </div>
                 <div className="flex justify-end gap-3 pt-4">
-                  <Button type="button" variant="outline" onClick={handleCloseModal}>Annuler</Button>
-                  <Button type="submit">Sauvegarder</Button>
+                  <Button type="button" variant="outline" onClick={handleCloseModal}>Cancel</Button>
+                  <Button type="submit">Save</Button>
                 </div>
               </CardContent>
             </form>

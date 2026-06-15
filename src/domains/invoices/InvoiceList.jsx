@@ -17,14 +17,14 @@ const InvoiceList = () => {
     inv.invoice_type?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const TYPE_LABELS = { TICKET: 'Ticket', SUBSCRIPTION: 'Abonnement', RECHARGE: 'Recharge' };
+  const TYPE_LABELS = { TICKET: 'Ticket', SUBSCRIPTION: 'Subscription', RECHARGE: 'Top-up' };
 
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Factures</h1>
-          <p className="text-muted-foreground text-sm">Historique des factures générées.</p>
+          <p className="text-muted-foreground text-sm">History of generated invoices.</p>
         </div>
       </div>
 
@@ -32,19 +32,19 @@ const InvoiceList = () => {
         <CardHeader className="py-4">
           <div className="relative max-w-sm w-full">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Rechercher une facture..." className="pl-9" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+            <Input placeholder="Search invoice..." className="pl-9" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
           </div>
         </CardHeader>
         <CardContent className="p-0">
-          {isLoading ? <div className="p-8 text-center">Chargement...</div> : (
+          {isLoading ? <div className="p-8 text-center">Loading...</div> : (
             <table className="w-full text-sm text-left">
               <thead className="bg-muted/50 text-muted-foreground">
                 <tr>
-                  <th className="px-6 py-3 font-medium">N° Facture</th>
+                  <th className="px-6 py-3 font-medium">Invoice #</th>
                   <th className="px-6 py-3 font-medium">Type</th>
-                  <th className="px-6 py-3 font-medium">Montant HT</th>
-                  <th className="px-6 py-3 font-medium">TVA</th>
-                  <th className="px-6 py-3 font-medium">Total TTC</th>
+                  <th className="px-6 py-3 font-medium">Amount (excl. tax)</th>
+                  <th className="px-6 py-3 font-medium">VAT</th>
+                  <th className="px-6 py-3 font-medium">Total (incl. tax)</th>
                   <th className="px-6 py-3 font-medium">Date</th>
                   <th className="px-6 py-3 font-medium text-right">Actions</th>
                 </tr>
@@ -60,12 +60,12 @@ const InvoiceList = () => {
                     <td className="px-6 py-4">{formatDate(inv.created_at)}</td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex justify-end gap-2">
-                        <Button variant="ghost" size="icon" title="Télécharger">
+                        <Button variant="ghost" size="icon" title="Download">
                           <Download className="w-4 h-4 text-blue-500" />
                         </Button>
                         {inv.pdf_url && (
                           <a href={inv.pdf_url} target="_blank" rel="noreferrer">
-                            <Button variant="ghost" size="icon" title="Voir PDF">
+                            <Button variant="ghost" size="icon" title="View PDF">
                               <ExternalLink className="w-4 h-4" />
                             </Button>
                           </a>

@@ -43,9 +43,9 @@ const ProfilePage = () => {
         email: formData.email,
         language: formData.language,
       }).unwrap();
-      alert('Profil mis à jour avec succès.');
+      alert('Profile updated successfully.');
     } catch (error) {
-      alert("Erreur lors de la mise à jour.");
+      alert("Error during update.");
     }
   };
 
@@ -55,11 +55,11 @@ const ProfilePage = () => {
     <div className="space-y-6 max-w-2xl mx-auto">
       <div className="flex justify-between items-end">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Mon Profil</h1>
-          <p className="text-muted-foreground text-sm">Informations de votre compte administrateur.</p>
+          <h1 className="text-2xl font-bold tracking-tight">My Profile</h1>
+          <p className="text-muted-foreground text-sm">Your administrator account information.</p>
         </div>
         <Button variant="destructive" onClick={handleLogout} className="flex items-center gap-2">
-            <LogOut className="w-4 h-4" /> Déconnexion
+            <LogOut className="w-4 h-4" /> Logout
         </Button>
       </div>
 
@@ -74,14 +74,14 @@ const ProfilePage = () => {
                     <ShieldCheck className="w-4 h-4" /> {user?.role}
                 </CardDescription>
                 <p className="text-xs text-muted-foreground mt-1">
-                    {user?.phone_number} · Membre depuis {user?.created_at ? new Date(user.created_at).toLocaleDateString() : ''}
+                    {user?.phone_number} · Member since {user?.created_at ? new Date(user.created_at).toLocaleDateString() : ''}
                 </p>
             </div>
         </CardHeader>
         <CardContent className="space-y-6 pt-6 border-t border-border mt-4">
             <form onSubmit={handleUpdate} className="space-y-4">
                 <div className="space-y-2">
-                    <label className="text-sm font-medium">Nom complet</label>
+                        <label className="text-sm font-medium">Full name</label>
                     <div className="relative">
                         <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <Input className="pl-9" value={formData.full_name}
@@ -97,27 +97,27 @@ const ProfilePage = () => {
                     </div>
                 </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium">Téléphone</label>
+                        <label className="text-sm font-medium">Phone</label>
                     <div className="relative">
                         <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <Input className="pl-9 bg-muted" value={formData.phone_number} disabled />
                     </div>
                 </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium">Rôle</label>
+                        <label className="text-sm font-medium">Role</label>
                     <div className="relative">
                         <ShieldCheck className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <Input className="pl-9 bg-muted" value={formData.role} disabled />
                     </div>
                 </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium">Langue</label>
+                        <label className="text-sm font-medium">Language</label>
                     <div className="relative">
                         <Globe className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <select className="flex h-10 w-full rounded-md border border-input bg-background pl-9 pr-3 py-2 text-sm"
                             value={formData.language}
                             onChange={e => setFormData({...formData, language: e.target.value})}>
-                            <option value="fr">Français</option>
+                            <option value="fr">French</option>
                             <option value="en">English</option>
                             <option value="ar">العربية</option>
                         </select>
@@ -127,7 +127,7 @@ const ProfilePage = () => {
                 <div className="pt-2">
                     <Button type="submit" disabled={isUpdating} className="w-full sm:w-auto">
                         {isUpdating && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                        Sauvegarder les modifications
+                        Save changes
                     </Button>
                 </div>
             </form>
@@ -136,11 +136,11 @@ const ProfilePage = () => {
 
       <Card className="border-red-100 bg-red-50/30">
         <CardHeader>
-            <CardTitle className="text-base text-red-800">Sécurité</CardTitle>
-            <CardDescription>Actions liées à la sécurité de votre compte.</CardDescription>
+            <CardTitle className="text-base text-red-800">Security</CardTitle>
+            <CardDescription>Actions related to your account security.</CardDescription>
         </CardHeader>
         <CardContent>
-            <Button variant="outline" className="text-xs border-red-200 text-red-700 hover:bg-red-50">Changer mon mot de passe</Button>
+            <Button variant="outline" className="text-xs border-red-200 text-red-700 hover:bg-red-50">Change my password</Button>
         </CardContent>
       </Card>
     </div>

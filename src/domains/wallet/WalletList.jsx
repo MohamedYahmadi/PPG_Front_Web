@@ -11,7 +11,7 @@ const WalletList = () => {
   const { data: walletsData, isLoading } = useGetWalletsQuery();
   const [searchTerm, setSearchTerm] = useState('');
 
-  if (isLoading) return <div className="p-8 text-center">Chargement des portefeuilles...</div>;
+  if (isLoading) return <div className="p-8 text-center">Loading wallets...</div>;
 
   const walletsList = Array.isArray(walletsData) ? walletsData : (walletsData?.results || []);
   const wallets = walletsList.filter(w => 
@@ -20,15 +20,15 @@ const WalletList = () => {
   );
 
   const handleToggleLock = (walletId, currentStatus) => {
-    alert(`Fonctionnalité de ${currentStatus === 'ACTIVE' ? 'gel' : 'déblocage'} du wallet à implémenter avec l'API backend.`);
+    alert(`Wallet ${currentStatus === 'ACTIVE' ? 'freeze' : 'unlock'} feature to be implemented with backend API.`);
   };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Gestion des Wallets</h1>
-          <p className="text-muted-foreground text-sm">Portefeuilles passagers, recharges et gels.</p>
+          <h1 className="text-2xl font-bold tracking-tight">Wallet Management</h1>
+          <p className="text-muted-foreground text-sm">Passenger wallets, top-ups, and freezes.</p>
         </div>
       </div>
 
@@ -37,9 +37,9 @@ const WalletList = () => {
           <div className="flex justify-between">
             <div className="relative max-w-sm w-full">
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Rechercher un wallet..." className="pl-9" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+              <Input placeholder="Search wallet..." className="pl-9" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
             </div>
-            <Button variant="outline"><Filter className="w-4 h-4 mr-2" /> Filtres</Button>
+            <Button variant="outline"><Filter className="w-4 h-4 mr-2" /> Filters</Button>
           </div>
         </CardHeader>
         <CardContent className="p-0">
@@ -48,9 +48,9 @@ const WalletList = () => {
               <thead className="bg-muted/50 text-muted-foreground">
                 <tr>
                   <th className="px-6 py-3 font-medium">Wallet ID</th>
-                  <th className="px-6 py-3 font-medium">Utilisateur</th>
-                  <th className="px-6 py-3 font-medium">Solde</th>
-                  <th className="px-6 py-3 font-medium">Statut</th>
+                  <th className="px-6 py-3 font-medium">User</th>
+                  <th className="px-6 py-3 font-medium">Balance</th>
+                  <th className="px-6 py-3 font-medium">Status</th>
                   <th className="px-6 py-3 font-medium text-right">Actions</th>
                 </tr>
               </thead>
@@ -63,16 +63,16 @@ const WalletList = () => {
                     <td className="px-6 py-4">{wallet.passenger_phone}</td>
                     <td className="px-6 py-4 font-bold">{formatCurrency(wallet.balance)}</td>
                     <td className="px-6 py-4">
-                      {wallet.status !== 'FROZEN' ? <Badge variant="success">Actif</Badge> : <Badge variant="destructive">Gelé</Badge>}
+                      {wallet.status !== 'FROZEN' ? <Badge variant="success">Active</Badge> : <Badge variant="destructive">Frozen</Badge>}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex justify-end gap-2">
                         {wallet.status === 'FROZEN' ? (
-                            <Button variant="ghost" size="icon" className="text-green-500" onClick={() => handleToggleLock(wallet.id, wallet.status)} title="Débloquer">
+                            <Button variant="ghost" size="icon" className="text-green-500" onClick={() => handleToggleLock(wallet.id, wallet.status)} title="Unlock">
                               <Unlock className="w-4 h-4"/>
                             </Button>
                         ) : (
-                            <Button variant="ghost" size="icon" className="text-red-500" onClick={() => handleToggleLock(wallet.id, wallet.status)} title="Geler">
+                            <Button variant="ghost" size="icon" className="text-red-500" onClick={() => handleToggleLock(wallet.id, wallet.status)} title="Freeze">
                               <Lock className="w-4 h-4"/>
                             </Button>
                         )}

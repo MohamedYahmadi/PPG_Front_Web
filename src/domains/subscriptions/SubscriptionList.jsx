@@ -16,8 +16,8 @@ const SubscriptionList = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Abonnements</h1>
-        <p className="text-muted-foreground text-sm">Types d'abonnements et historique.</p>
+        <h1 className="text-2xl font-bold tracking-tight">Subscriptions</h1>
+        <p className="text-muted-foreground text-sm">Subscription types and history.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -31,11 +31,11 @@ const SubscriptionList = () => {
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Durée</span>
+                <span className="text-sm text-muted-foreground">Duration</span>
                 <Badge variant="outline">{t.duration}</Badge>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Validité</span>
+                <span className="text-sm text-muted-foreground">Validity</span>
                 <span className="font-medium">{t.duration_days} jours</span>
               </div>
               <div className="flex justify-between items-center">
@@ -53,12 +53,12 @@ const SubscriptionList = () => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-primary" /> Historique des abonnements
+            <Clock className="w-5 h-5 text-primary" /> Subscription History
           </CardTitle>
         </CardHeader>
         <CardContent>
           {historyList.length === 0 ? (
-            <p className="text-center py-8 text-muted-foreground">Aucun abonnement souscrit.</p>
+            <p className="text-center py-8 text-muted-foreground">No subscriptions purchased.</p>
           ) : (
             <div className="space-y-3">
               {historyList.map(h => (
@@ -71,7 +71,7 @@ const SubscriptionList = () => {
                   </div>
                   <div className="text-right">
                     <p className="font-bold">{formatCurrency(h.price_paid)}</p>
-                    {h.is_active ? <Badge variant="success">Actif</Badge> : <Badge variant="outline">Expiré</Badge>}
+                    {h.is_active ? <Badge variant="success">Active</Badge> : <Badge variant="outline">Expired</Badge>}
                   </div>
                 </div>
               ))}

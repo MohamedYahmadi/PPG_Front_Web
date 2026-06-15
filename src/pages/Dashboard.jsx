@@ -25,7 +25,7 @@ const Dashboard = () => {
 
           <li>
             <Link to="/dashboard/fines" style={{ color: 'white' }}>
-              Gestion Infractions
+              Fines Management
             </Link>
           </li>
         </ul>

@@ -14,7 +14,7 @@ const Topbar = () => {
           <Search className="w-4 h-4 text-muted-foreground absolute left-3" />
           <Input 
             type="text" 
-            placeholder="Rechercher (Ctrl+K)..." 
+            placeholder="Search (Ctrl+K)..." 
             className="pl-9 bg-secondary/50 border-none focus-visible:ring-1"
           />
         </div>
@@ -30,7 +30,7 @@ const Topbar = () => {
           <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center">
             <User className="w-4 h-4 text-primary" />
           </div>
-          <span className="text-sm font-medium hidden sm:block">Mon Compte</span>
+          <span className="text-sm font-medium hidden sm:block">My Account</span>
         </Button>
       </div>
     </header>

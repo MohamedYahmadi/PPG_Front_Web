@@ -21,8 +21,8 @@ const DashboardPage = () => {
     if (error) {
         return (
             <div className="bg-destructive/10 border border-destructive text-destructive p-4 rounded-xl">
-                <h3 className="font-bold flex items-center gap-2"><AlertTriangle className="w-5 h-5"/> Erreur de connexion</h3>
-                <p>Impossible de récupérer les métriques depuis le backend.</p>
+                <h3 className="font-bold flex items-center gap-2"><AlertTriangle className="w-5 h-5"/> Connection Error</h3>
+                        <p>Unable to fetch metrics from the backend.</p>
             </div>
         );
     }
@@ -39,52 +39,52 @@ const DashboardPage = () => {
             <div className="flex justify-between items-start md:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight">Overview</h1>
-                    <p className="text-muted-foreground mt-1">Analyse des performances et de l'état du réseau SITP.</p>
+                    <p className="text-muted-foreground mt-1">Performance analysis and SITP network status.</p>
                 </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Revenu Total</CardTitle>
+                        <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
                         <CreditCard className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{formatCurrency(m.total_recharge_revenue_tnd || 0)}</div>
-                        <p className="text-xs text-muted-foreground mt-1">Recharges wallet cumulées</p>
+                        <p className="text-xs text-muted-foreground mt-1">Cumulative wallet recharges</p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Tickets Vendus</CardTitle>
+                        <CardTitle className="text-sm font-medium">Tickets Sold</CardTitle>
                         <Activity className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">+{m.total_tickets_sold || 0}</div>
-                        <p className="text-xs text-muted-foreground mt-1">{m.tickets_today || 0} aujourd'hui</p>
+                        <p className="text-xs text-muted-foreground mt-1">{m.tickets_today || 0} today</p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Alertes Fraude</CardTitle>
+                        <CardTitle className="text-sm font-medium">Fraud Alerts</CardTitle>
                         <AlertTriangle className="h-4 w-4 text-destructive" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold text-destructive">{m.active_fraud_alerts || 0}</div>
-                        <p className="text-xs text-muted-foreground mt-1 text-destructive">{m.fraud_this_week || 0} cette semaine</p>
+                        <p className="text-xs text-muted-foreground mt-1 text-destructive">{m.fraud_this_week || 0} this week</p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Passagers Actifs</CardTitle>
+                        <CardTitle className="text-sm font-medium">Active Passengers</CardTitle>
                         <Users className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{m.active_passengers || 0}</div>
-                        <p className="text-xs text-muted-foreground mt-1">{m.active_subscriptions || 0} abonnements actifs</p>
+                        <p className="text-xs text-muted-foreground mt-1">{m.active_subscriptions || 0} active subscriptions</p>
                     </CardContent>
                 </Card>
             </div>
@@ -92,8 +92,8 @@ const DashboardPage = () => {
             <div className="grid gap-4 md:grid-cols-7">
                 <Card className="col-span-4">
                     <CardHeader>
-                        <CardTitle>Évolution des Revenus</CardTitle>
-                        <CardDescription>Revenus des recharges wallet (30 jours)</CardDescription>
+                        <CardTitle>Revenue Evolution</CardTitle>
+                        <CardDescription>Wallet recharge revenue (30 days)</CardDescription>
                     </CardHeader>
                     <CardContent className="pl-2">
                         <ResponsiveContainer width="100%" height={350}>
@@ -115,18 +115,18 @@ const DashboardPage = () => {
 
                 <Card className="col-span-3">
                     <CardHeader>
-                        <CardTitle>Vue d'ensemble</CardTitle>
-                        <CardDescription>Indicateurs clés du réseau</CardDescription>
+                        <CardTitle>Overview</CardTitle>
+                        <CardDescription>Key network indicators</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {[
-                            { label: 'Véhicules actifs', value: m.active_vehicles || 0 },
-                            { label: 'Lignes actives', value: m.active_lines || 0 },
-                            { label: 'Conducteurs en ligne', value: m.active_drivers || 0 },
-                            { label: 'Infractions impayées', value: m.unpaid_fines || 0, danger: true },
-                            { label: 'Incidents non résolus', value: m.active_incidents || 0, danger: true },
-                            { label: 'Revenus tickets', value: formatCurrency(m.ticket_revenue_tnd || 0) },
-                            { label: 'Revenus du mois (factures)', value: formatCurrency(m.invoices_this_month_tnd || 0) },
+                            { label: 'Active Vehicles', value: m.active_vehicles || 0 },
+                            { label: 'Active Lines', value: m.active_lines || 0 },
+                            { label: 'Drivers Online', value: m.active_drivers || 0 },
+                            { label: 'Unpaid Fines', value: m.unpaid_fines || 0, danger: true },
+                            { label: 'Unresolved Incidents', value: m.active_incidents || 0, danger: true },
+                            { label: 'Ticket Revenue', value: formatCurrency(m.ticket_revenue_tnd || 0) },
+                            { label: 'Monthly Revenue (invoices)', value: formatCurrency(m.invoices_this_month_tnd || 0) },
                         ].map((item) => (
                             <div key={item.label} className="flex justify-between items-center py-2 border-b border-border last:border-0">
                                 <span className="text-sm text-muted-foreground">{item.label}</span>

@@ -7,7 +7,7 @@ import { AlertTriangle, CheckCircle2, Shield, Clock, MapPin } from 'lucide-react
 import { formatDate } from '../../core/utils';
 
 const SEVERITY_COLORS = { LOW: 'outline', MEDIUM: 'warning', HIGH: 'destructive', CRITICAL: 'destructive' };
-const TYPE_LABELS = { TECHNICAL: 'Panne technique', ACCIDENT: 'Accident', SECURITY: 'Incident sécurité', DELAY: 'Retard majeur', OTHER: 'Autre' };
+  const TYPE_LABELS = { TECHNICAL: 'Technical breakdown', ACCIDENT: 'Accident', SECURITY: 'Security incident', DELAY: 'Major delay', OTHER: 'Other' };
 
 const IncidentList = () => {
   const { data: incidents, isLoading } = useGetIncidentsQuery();
@@ -16,19 +16,19 @@ const IncidentList = () => {
   const list = Array.isArray(incidents) ? incidents : (incidents?.results || []);
 
   const handleResolve = async (id) => {
-    try { await resolve(id).unwrap(); } catch (e) { console.error('Erreur:', e); }
+    try { await resolve(id).unwrap(); } catch (e) {       console.error('Error:', e); }
   };
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Signalement d'Incidents</h1>
-        <p className="text-muted-foreground text-sm">Incidents signalés par les conducteurs et contrôleurs.</p>
+        <h1 className="text-2xl font-bold tracking-tight">Incident Reporting</h1>
+        <p className="text-muted-foreground text-sm">Incidents reported by drivers and controllers.</p>
       </div>
 
       <Card>
         <CardContent className="p-0">
-          {isLoading ? <div className="p-8 text-center">Chargement...</div> : (
+          {isLoading ? <div className="p-8 text-center">Loading...</div> : (
             <div className="divide-y divide-border">
               {list.map(inc => (
                 <div key={inc.id} className="p-4 hover:bg-muted/30">
@@ -41,7 +41,7 @@ const IncidentList = () => {
                         <div className="flex items-center gap-2 mb-1">
                           <h4 className="font-semibold">{TYPE_LABELS[inc.incident_type] || inc.incident_type}</h4>
                           <Badge variant={SEVERITY_COLORS[inc.severity] || 'outline'}>{inc.severity}</Badge>
-                          {inc.is_resolved ? <Badge variant="success">Résolu</Badge> : <Badge variant="destructive">Ouvert</Badge>}
+                          {inc.is_resolved ? <Badge variant="success">Resolved</Badge> : <Badge variant="destructive">Open</Badge>}
                         </div>
                         <p className="text-sm text-muted-foreground mb-2">{inc.description}</p>
                         <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
@@ -54,13 +54,13 @@ const IncidentList = () => {
                     </div>
                     <div className="flex items-center gap-2">
                       <Button variant="outline" size="sm" className="flex items-center gap-1" onClick={() => handleResolve(inc.id)} disabled={inc.is_resolved}>
-                        <CheckCircle2 className="w-4 h-4" /> Résoudre
+                        <CheckCircle2 className="w-4 h-4" /> Resolve
                       </Button>
                     </div>
                   </div>
                 </div>
               ))}
-              {list.length === 0 && <div className="p-8 text-center text-muted-foreground">Aucun incident signalé.</div>}
+              {list.length === 0 && <div className="p-8 text-center text-muted-foreground">No incidents reported.</div>}
             </div>
           )}
         </CardContent>

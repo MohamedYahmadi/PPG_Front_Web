@@ -39,12 +39,12 @@ const VehicleList = () => {
       setIsModalOpen(false);
     } catch (error) {
       console.error('Erreur:', error);
-      alert('Erreur lors de la sauvegarde.');
+      alert('Error during save.');
     }
   };
 
   const handleDelete = async (id) => {
-    if (window.confirm('Supprimer ce véhicule ?')) {
+    if (window.confirm('Delete this vehicle?')) {
       try { await deleteVehicle(id).unwrap(); } catch (e) { console.error(e); }
     }
   };
@@ -59,29 +59,29 @@ const VehicleList = () => {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Véhicules</h1>
-          <p className="text-muted-foreground text-sm">Gestion de la flotte de véhicules.</p>
+          <h1 className="text-2xl font-bold tracking-tight">Vehicles</h1>
+          <p className="text-muted-foreground text-sm">Fleet management.</p>
         </div>
-        <Button onClick={() => handleOpenModal()}><Plus className="w-4 h-4 mr-2" /> Nouveau Véhicule</Button>
+        <Button onClick={() => handleOpenModal()}><Plus className="w-4 h-4 mr-2" /> New Vehicle</Button>
       </div>
 
       <Card>
         <CardHeader className="py-4">
           <div className="relative max-w-sm w-full">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Rechercher par immatriculation..." className="pl-9" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+            <Input placeholder="Search by plate number..." className="pl-9" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
           </div>
         </CardHeader>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
-            {isLoading ? <div className="p-8 text-center text-muted-foreground">Chargement...</div> : (
+            {isLoading ?               <div className="p-8 text-center text-muted-foreground">Loading...</div> : (
               <table className="w-full text-sm text-left">
                 <thead className="bg-muted/50 text-muted-foreground">
                   <tr>
-                    <th className="px-6 py-3 font-medium">Immatriculation</th>
-                    <th className="px-6 py-3 font-medium">Flotte</th>
-                    <th className="px-6 py-3 font-medium">Capacité</th>
-                    <th className="px-6 py-3 font-medium">Statut</th>
+                    <th className="px-6 py-3 font-medium">Plate Number</th>
+                    <th className="px-6 py-3 font-medium">Fleet ID</th>
+                    <th className="px-6 py-3 font-medium">Capacity</th>
+                    <th className="px-6 py-3 font-medium">Status</th>
                     <th className="px-6 py-3 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
@@ -91,7 +91,7 @@ const VehicleList = () => {
                       <td className="px-6 py-4 font-medium flex items-center gap-2"><Truck className="w-4 h-4 text-blue-500" /> {v.plate_number}</td>
                       <td className="px-6 py-4">{v.fleet_id}</td>
                       <td className="px-6 py-4">{v.capacity} places</td>
-                      <td className="px-6 py-4">{v.is_active ? <Badge variant="success">Actif</Badge> : <Badge variant="destructive">Inactif</Badge>}</td>
+                      <td className="px-6 py-4">                        {v.is_active ? <Badge variant="success">Active</Badge> : <Badge variant="destructive">Inactive</Badge>}</td>
                       <td className="px-6 py-4 text-right">
                         <div className="flex justify-end gap-2">
                           <Button variant="ghost" size="icon" onClick={() => handleOpenModal(v)}><Edit className="w-4 h-4 text-blue-500" /></Button>
@@ -111,7 +111,7 @@ const VehicleList = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <Card className="w-full max-w-md bg-background shadow-2xl">
             <form onSubmit={handleSubmit}>
-              <CardHeader><h2 className="text-xl font-bold">{editingItem ? 'Modifier Véhicule' : 'Nouveau Véhicule'}</h2></CardHeader>
+              <CardHeader><h2 className="text-xl font-bold">{editingItem ? 'Edit Vehicle' : 'New Vehicle'}</h2></CardHeader>
               <CardContent className="space-y-4">
                 <div>
                   <label className="text-sm font-medium">Immatriculation</label>
@@ -127,11 +127,11 @@ const VehicleList = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <input type="checkbox" id="is_active" checked={formData.is_active} onChange={e => setFormData({...formData, is_active: e.target.checked})} />
-                  <label htmlFor="is_active" className="text-sm">Actif</label>
+                  <label htmlFor="is_active" className="text-sm">Active</label>
                 </div>
                 <div className="flex justify-end gap-3 pt-4">
-                  <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>Annuler</Button>
-                  <Button type="submit">Sauvegarder</Button>
+                  <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>Cancel</Button>
+                  <Button type="submit">Save</Button>
                 </div>
               </CardContent>
             </form>

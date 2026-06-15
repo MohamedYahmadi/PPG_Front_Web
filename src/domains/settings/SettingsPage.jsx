@@ -24,20 +24,20 @@ const SettingsPage = () => {
   const handleSave = async (setting) => {
     try {
       await updateSetting({ id: setting.id, value: setting.value }).unwrap();
-      alert(`Paramètre "${setting.key}" mis à jour.`);
+      alert(`Setting "${setting.key}" updated.`);
     } catch (error) {
-      alert('Erreur lors de la mise à jour.');
+      alert('Error during update.');
     }
   };
 
-  if (isLoading) return <div className="p-8 text-center">Chargement des paramètres...</div>;
+  if (isLoading) return <div className="p-8 text-center">Loading settings...</div>;
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Paramètres Système</h1>
-          <p className="text-muted-foreground text-sm">Configuration globale de la plateforme SITP.</p>
+          <h1 className="text-2xl font-bold tracking-tight">System Settings</h1>
+          <p className="text-muted-foreground text-sm">Global SITP platform configuration.</p>
         </div>
       </div>
 
@@ -51,10 +51,10 @@ const SettingsPage = () => {
                     {setting.key.includes('KEY') ? <Key className="w-4 h-4 text-primary" /> : <Settings className="w-4 h-4 text-primary" />}
                     {setting.key}
                   </CardTitle>
-                  <CardDescription className="mt-1">{setting.description || 'Aucune description fournie.'}</CardDescription>
+                  <CardDescription className="mt-1">{setting.description || 'No description provided.'}</CardDescription>
                 </div>
                 <Button size="sm" onClick={() => handleSave(setting)} className="gap-2">
-                    <Save className="w-4 h-4" /> Enregistrer
+                    <Save className="w-4 h-4" /> Save
                 </Button>
               </div>
             </CardHeader>
@@ -64,7 +64,7 @@ const SettingsPage = () => {
                 value={setting.value} 
                 onChange={(e) => handleChange(setting.id, e.target.value)}
               />
-              <p className="text-[10px] text-muted-foreground mt-2 italic">Dernière mise à jour: {new Date(setting.updated_at).toLocaleString()}</p>
+              <p className="text-[10px] text-muted-foreground mt-2 italic">Last updated: {new Date(setting.updated_at).toLocaleString()}</p>
             </CardContent>
           </Card>
         ))}
@@ -73,8 +73,8 @@ const SettingsPage = () => {
             <Card className="bg-muted/50 border-dashed">
                 <CardContent className="py-12 text-center text-muted-foreground">
                     <Settings className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                    <p>Aucun paramètre dynamique trouvé dans la base de données.</p>
-                    <p className="text-xs mt-2">Les paramètres par défaut sont utilisés via les variables d'environnement.</p>
+                    <p>No dynamic settings found in the database.</p>
+                    <p className="text-xs mt-2">Default settings are used via environment variables.</p>
                 </CardContent>
             </Card>
         )}
@@ -83,12 +83,12 @@ const SettingsPage = () => {
       <Card className="bg-primary/5 border-primary/20">
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <RefreshCw className="w-4 h-4 text-primary" /> Actions Critiques
+            <RefreshCw className="w-4 h-4 text-primary" /> Critical Actions
           </CardTitle>
         </CardHeader>
         <CardContent className="flex gap-4">
-            <Button variant="outline" className="text-xs">Vider le cache Redis</Button>
-            <Button variant="destructive" className="text-xs">Rotation Clé Ed25519</Button>
+            <Button variant="outline" className="text-xs">Clear Redis Cache</Button>
+            <Button variant="destructive" className="text-xs">Rotate Ed25519 Key</Button>
         </CardContent>
       </Card>
     </div>

@@ -32,7 +32,7 @@ const LoginPage = () => {
       dispatch(setCredentials(response));
       navigate('/dashboard');
     } catch (error) {
-      setErrorMsg('Identifiants incorrects ou accès non autorisé.');
+      setErrorMsg('Incorrect credentials or unauthorized access.');
       console.error(error);
     }
   };
@@ -56,7 +56,7 @@ const LoginPage = () => {
             </div>
             <h1 className="text-2xl font-bold text-gray-900">SITP Admin</h1>
             <p className="text-sm text-gray-500 mt-2 text-center">
-              Veuillez vous authentifier pour accéder à la plateforme.
+              Please authenticate to access the platform.
             </p>
           </div>
 
@@ -69,7 +69,7 @@ const LoginPage = () => {
             )}
 
             <div className="space-y-1.5">
-              <label className="text-sm font-medium text-gray-700">Téléphone</label>
+              <label className="text-sm font-medium text-gray-700">Phone</label>
               <Input
                 type="text"
                 placeholder="+21650000000"
@@ -82,8 +82,8 @@ const LoginPage = () => {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-sm font-medium text-gray-700">Mot de passe</label>
-                <a href="#" className="text-sm text-blue-600 hover:text-blue-700 hover:underline">Oublié ?</a>
+                <label className="text-sm font-medium text-gray-700">Password</label>
+                <a href="#" className="text-sm text-blue-600 hover:text-blue-700 hover:underline">Forgot?</a>
               </div>
               <Input
                 type="password"
@@ -103,17 +103,17 @@ const LoginPage = () => {
               {isLoading ? (
                 <>
                   <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                  Connexion...
+                  Connecting...
                 </>
               ) : (
-                'Se connecter'
+                'Sign in'
               )}
             </Button>
           </form>
         </div>
 
         <p className="text-center text-sm text-gray-500 mt-6">
-          Protégé par SITP Security • Ed25519 Ready
+          Protected by SITP Security • Ed25519 Ready
         </p>
       </motion.div>
     </div>

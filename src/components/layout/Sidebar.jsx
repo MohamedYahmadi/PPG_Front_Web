@@ -1,26 +1,25 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Map, FileText, Wallet, Users, Home, AlertTriangle, Bell, Settings, Truck, GitBranch, Calendar, Clock, DollarSign, FileSpreadsheet, ShieldAlert } from 'lucide-react';
+import { LayoutDashboard, Map, FileText, Wallet, Users, Home, AlertTriangle, Bell, Settings, Truck, GitBranch, DollarSign, FileSpreadsheet, ShieldAlert, Database, Upload, Clock } from 'lucide-react';
 import { cn } from '../../core/utils';
 
 const navItems = [
   { name: 'Dashboard BI', path: '/dashboard', icon: LayoutDashboard },
   { name: 'Live Fleet Map', path: '/dashboard/map', icon: Map },
-  { name: 'Gestion Trajets', path: '/dashboard/trips', icon: GitBranch },
-  { name: 'Véhicules', path: '/dashboard/vehicles', icon: Truck },
+  { name: 'Trip Management', path: '/dashboard/trips', icon: GitBranch },
+  { name: 'Vehicles', path: '/dashboard/vehicles', icon: Truck },
   { name: 'Stations & Routes', path: '/dashboard/stations', icon: Home },
-  { name: 'Horaires', path: '/dashboard/schedules', icon: Clock },
-  { name: 'Correspondances', path: '/dashboard/connections', icon: Calendar },
-  { name: 'Abonnements', path: '/dashboard/subscriptions', icon: Clock },
-  { name: 'Grille Tarifaire', path: '/dashboard/fares', icon: DollarSign },
-  { name: 'Infractions', path: '/dashboard/fines', icon: FileText },
+  { name: 'Import GTFS', path: '/dashboard/import', icon: Upload },
+  { name: 'Subscriptions', path: '/dashboard/subscriptions', icon: Clock },
+  { name: 'Fare Grid', path: '/dashboard/fares', icon: DollarSign },
+  { name: 'Fines', path: '/dashboard/fines', icon: FileText },
   { name: 'Wallets', path: '/dashboard/wallets', icon: Wallet },
-  { name: 'Utilisateurs', path: '/dashboard/users', icon: Users },
+  { name: 'Users', path: '/dashboard/users', icon: Users },
   { name: 'Incidents', path: '/dashboard/incidents', icon: ShieldAlert },
   { name: 'Fraud Center', path: '/dashboard/fraud', icon: AlertTriangle },
-  { name: 'Factures', path: '/dashboard/invoices', icon: FileSpreadsheet },
+  { name: 'Invoices', path: '/dashboard/invoices', icon: FileSpreadsheet },
   { name: 'Notifications', path: '/dashboard/notifications', icon: Bell },
-  { name: 'Paramètres', path: '/dashboard/settings', icon: Settings },
+  { name: 'Settings', path: '/dashboard/settings', icon: Settings },
 ];
 
 const Sidebar = () => {

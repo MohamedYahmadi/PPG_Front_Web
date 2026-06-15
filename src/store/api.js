@@ -14,8 +14,9 @@ export const sitpApi = createApi({
     },
   }),
 
-  tagTypes: ['User', 'Me', 'Station', 'Line', 'Route', 'Notification', 'Setting', 'FraudAlert',
-             'Vehicle', 'Trip', 'Schedule', 'Connection', 'Subscription', 'Fare', 'Invoice', 'Incident'],
+  tagTypes: ['User', 'Me', 'Station', 'Line', 'Trajet', 'Notification', 'Setting', 'FraudAlert',
+             'Vehicle', 'Trip', 'Subscription', 'Fare', 'Invoice', 'Incident',
+             'TrajetStation', 'ImportedStation', 'ImportedRoute'],
 
   endpoints: (builder) => ({
     // ============= AUTH =============
@@ -94,57 +95,73 @@ export const sitpApi = createApi({
       invalidatesTags: ['Station'],
     }),
 
-    // ============= LINES =============
+    // ============= LINES (Admin) =============
     getLines: builder.query({
-      query: () => '/transit/lines/',
+      query: () => '/transit/admin/lines/',
       providesTags: ['Line'],
     }),
     createLine: builder.mutation({
-      query: (body) => ({ url: '/transit/lines/', method: 'POST', body }),
+      query: (body) => ({ url: '/transit/admin/lines/', method: 'POST', body }),
       invalidatesTags: ['Line'],
     }),
     updateLine: builder.mutation({
-      query: ({ id, ...body }) => ({ url: `/transit/lines/${id}/`, method: 'PUT', body }),
+      query: ({ id, ...body }) => ({ url: `/transit/admin/lines/${id}/`, method: 'PUT', body }),
       invalidatesTags: ['Line'],
     }),
     deleteLine: builder.mutation({
-      query: (id) => ({ url: `/transit/lines/${id}/`, method: 'DELETE' }),
+      query: (id) => ({ url: `/transit/admin/lines/${id}/`, method: 'DELETE' }),
       invalidatesTags: ['Line'],
     }),
 
-    // ============= ROUTES =============
-    getRoutes: builder.query({
-      query: () => '/transit/routes/',
-      providesTags: ['Route'],
+    // ============= TRAJETS (Admin routes) =============
+    getTrajets: builder.query({
+      query: () => '/transit/admin/trajets/',
+      providesTags: ['Trajet'],
     }),
-    createRoute: builder.mutation({
-      query: (body) => ({ url: '/transit/routes/', method: 'POST', body }),
-      invalidatesTags: ['Route'],
+    createTrajet: builder.mutation({
+      query: (body) => ({ url: '/transit/admin/trajets/', method: 'POST', body }),
+      invalidatesTags: ['Trajet'],
     }),
-    updateRoute: builder.mutation({
-      query: ({ id, ...body }) => ({ url: `/transit/routes/${id}/`, method: 'PUT', body }),
-      invalidatesTags: ['Route'],
+    updateTrajet: builder.mutation({
+      query: ({ id, ...body }) => ({ url: `/transit/admin/trajets/${id}/`, method: 'PUT', body }),
+      invalidatesTags: ['Trajet'],
     }),
-    deleteRoute: builder.mutation({
-      query: (id) => ({ url: `/transit/routes/${id}/`, method: 'DELETE' }),
-      invalidatesTags: ['Route'],
+    deleteTrajet: builder.mutation({
+      query: (id) => ({ url: `/transit/admin/trajets/${id}/`, method: 'DELETE' }),
+      invalidatesTags: ['Trajet'],
+    }),
+    getTrajetStations: builder.query({
+      query: (trajetId) => ({ url: `/transit/admin/trajet-stations/?trajet=${trajetId}`, method: 'GET' }),
+      providesTags: ['TrajetStation'],
+    }),
+    createTrajetStation: builder.mutation({
+      query: (body) => ({ url: '/transit/admin/trajet-stations/', method: 'POST', body }),
+      invalidatesTags: ['TrajetStation'],
+    }),
+    updateTrajetStation: builder.mutation({
+      query: ({ id, ...body }) => ({ url: `/transit/admin/trajet-stations/${id}/`, method: 'PUT', body }),
+      invalidatesTags: ['TrajetStation'],
+    }),
+    deleteTrajetStation: builder.mutation({
+      query: (id) => ({ url: `/transit/admin/trajet-stations/${id}/`, method: 'DELETE' }),
+      invalidatesTags: ['TrajetStation'],
     }),
 
-    // ============= VEHICLES =============
+    // ============= VEHICLES / BUSES (Admin) =============
     getVehicles: builder.query({
-      query: () => '/transit/vehicles/',
+      query: () => '/transit/admin/buses/',
       providesTags: ['Vehicle'],
     }),
     createVehicle: builder.mutation({
-      query: (body) => ({ url: '/transit/vehicles/', method: 'POST', body }),
+      query: (body) => ({ url: '/transit/admin/buses/', method: 'POST', body }),
       invalidatesTags: ['Vehicle'],
     }),
     updateVehicle: builder.mutation({
-      query: ({ id, ...body }) => ({ url: `/transit/vehicles/${id}/`, method: 'PUT', body }),
+      query: ({ id, ...body }) => ({ url: `/transit/admin/buses/${id}/`, method: 'PUT', body }),
       invalidatesTags: ['Vehicle'],
     }),
     deleteVehicle: builder.mutation({
-      query: (id) => ({ url: `/transit/vehicles/${id}/`, method: 'DELETE' }),
+      query: (id) => ({ url: `/transit/admin/buses/${id}/`, method: 'DELETE' }),
       invalidatesTags: ['Vehicle'],
     }),
 
@@ -157,7 +174,7 @@ export const sitpApi = createApi({
       providesTags: ['Trip'],
     }),
     createTrip: builder.mutation({
-      query: (body) => ({ url: '/transit/trips/create/', method: 'POST', body }),
+      query: (body) => ({ url: '/transit/trips/', method: 'POST', body }),
       invalidatesTags: ['Trip'],
     }),
     startTrip: builder.mutation({
@@ -169,45 +186,38 @@ export const sitpApi = createApi({
       invalidatesTags: ['Trip'],
     }),
 
-    // ============= SCHEDULES =============
-    getSchedules: builder.query({
-      query: () => '/transit/schedules/',
-      providesTags: ['Schedule'],
-    }),
-    createSchedule: builder.mutation({
-      query: (body) => ({ url: '/transit/schedules/', method: 'POST', body }),
-      invalidatesTags: ['Schedule'],
-    }),
-    updateSchedule: builder.mutation({
-      query: ({ id, ...body }) => ({ url: `/transit/schedules/${id}/`, method: 'PUT', body }),
-      invalidatesTags: ['Schedule'],
-    }),
-    deleteSchedule: builder.mutation({
-      query: (id) => ({ url: `/transit/schedules/${id}/`, method: 'DELETE' }),
-      invalidatesTags: ['Schedule'],
-    }),
-
-    // ============= LINE CONNECTIONS =============
-    getConnections: builder.query({
-      query: () => '/transit/connections/',
-      providesTags: ['Connection'],
-    }),
-    createConnection: builder.mutation({
-      query: (body) => ({ url: '/transit/connections/', method: 'POST', body }),
-      invalidatesTags: ['Connection'],
-    }),
-    updateConnection: builder.mutation({
-      query: ({ id, ...body }) => ({ url: `/transit/connections/${id}/`, method: 'PUT', body }),
-      invalidatesTags: ['Connection'],
-    }),
-    deleteConnection: builder.mutation({
-      query: (id) => ({ url: `/transit/connections/${id}/`, method: 'DELETE' }),
-      invalidatesTags: ['Connection'],
-    }),
-
     // ============= LIVE FLEET =============
     getLiveFleet: builder.query({
       query: () => '/transit/live-vehicles/',
+    }),
+
+    // ============= IMPORTED STATIONS & ROUTES (Admin GTFS) =============
+    getImportedStations: builder.query({
+      query: () => '/transit/admin/imported-stations/',
+      providesTags: ['ImportedStation'],
+    }),
+    getImportedRoutes: builder.query({
+      query: () => '/transit/admin/imported-routes/',
+      providesTags: ['ImportedRoute'],
+    }),
+    promoteStations: builder.mutation({
+      query: (body) => ({ url: '/transit/admin/promote-stations/', method: 'POST', body }),
+      invalidatesTags: ['ImportedStation', 'Station'],
+    }),
+    promoteRoutes: builder.mutation({
+      query: (body) => ({ url: '/transit/admin/promote-routes/', method: 'POST', body }),
+      invalidatesTags: ['ImportedRoute', 'Trajet', 'TrajetStation'],
+    }),
+    importGTFS: builder.mutation({
+      query: (formData) => ({ url: '/transit/admin/gtfs-import/', method: 'POST', body: formData }),
+    }),
+    fetchStationsOSM: builder.mutation({
+      query: (body) => ({ url: '/transit/admin/fetch-stations/', method: 'POST', body }),
+      invalidatesTags: ['ImportedStation'],
+    }),
+    getImportSummary: builder.query({
+      query: () => '/transit/admin/import-summary/',
+      providesTags: ['ImportedStation', 'ImportedRoute'],
     }),
 
     // ============= NOTIFICATIONS =============
@@ -307,11 +317,13 @@ export const {
   useGetWalletsQuery,
   useGetStationsQuery, useCreateStationMutation, useUpdateStationMutation, useDeleteStationMutation,
   useGetLinesQuery, useCreateLineMutation, useUpdateLineMutation, useDeleteLineMutation,
-  useGetRoutesQuery, useCreateRouteMutation, useUpdateRouteMutation, useDeleteRouteMutation,
+  useGetTrajetsQuery, useCreateTrajetMutation, useUpdateTrajetMutation, useDeleteTrajetMutation,
+  useGetTrajetStationsQuery, useCreateTrajetStationMutation, useUpdateTrajetStationMutation, useDeleteTrajetStationMutation,
   useGetVehiclesQuery, useCreateVehicleMutation, useUpdateVehicleMutation, useDeleteVehicleMutation,
   useGetTripsQuery, useCreateTripMutation, useStartTripMutation, useEndTripMutation,
-  useGetSchedulesQuery, useCreateScheduleMutation, useUpdateScheduleMutation, useDeleteScheduleMutation,
-  useGetConnectionsQuery, useCreateConnectionMutation, useUpdateConnectionMutation, useDeleteConnectionMutation,
+  useGetImportedStationsQuery, useGetImportedRoutesQuery,
+  usePromoteStationsMutation, usePromoteRoutesMutation, useImportGTFSMutation,
+  useFetchStationsOSMMutation, useGetImportSummaryQuery,
   useGetLiveFleetQuery,
   useGetNotificationsQuery, useMarkNotificationReadMutation, useMarkAllNotificationsReadMutation,
   useSendBroadcastNotificationMutation,

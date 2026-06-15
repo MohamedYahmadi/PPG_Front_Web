@@ -20,10 +20,10 @@ const NotificationsPage = () => {
     try {
       await sendBroadcast({ title: formData.title, body: formData.body, notification_type: 'BROADCAST' }).unwrap();
       setFormData({ title: '', body: '' });
-      setStatus({ type: 'success', message: 'Notification envoyée avec succès !' });
+      setStatus({ type: 'success', message: 'Notification sent successfully!' });
       setTimeout(() => setStatus(null), 3000);
     } catch (error) {
-      setStatus({ type: 'error', message: "Erreur lors de l'envoi." });
+      setStatus({ type: 'error', message: "Error sending notification." });
     }
   };
 
@@ -31,7 +31,7 @@ const NotificationsPage = () => {
     try {
       await markAllRead().unwrap();
     } catch (error) {
-      console.error('Erreur marquage lecture:', error);
+      console.error('Error marking as read:', error);
     }
   };
 
@@ -39,11 +39,11 @@ const NotificationsPage = () => {
     <div className="space-y-6 max-w-5xl mx-auto">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Centre de Notifications</h1>
-          <p className="text-muted-foreground text-sm">Gérez les communications avec les utilisateurs.</p>
+          <h1 className="text-2xl font-bold tracking-tight">Notification Center</h1>
+          <p className="text-muted-foreground text-sm">Manage communications with users.</p>
         </div>
         <Button variant="outline" onClick={handleMarkAllRead} className="flex items-center gap-2">
-          <CheckCheck className="w-4 h-4" /> Tout marquer lu
+          <CheckCheck className="w-4 h-4" /> Mark All Read
         </Button>
       </div>
 
@@ -51,16 +51,16 @@ const NotificationsPage = () => {
         <Card className="lg:col-span-1 h-fit">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Send className="w-5 h-5 text-primary" /> Envoyer un message
+              <Send className="w-5 h-5 text-primary" /> Send a Message
             </CardTitle>
-            <CardDescription>Envoyez une notification push à tous les utilisateurs.</CardDescription>
+            <CardDescription>Send a push notification to all users.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSend} className="space-y-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium">Titre</label>
+                <label className="text-sm font-medium">Title</label>
                 <Input 
-                  placeholder="Ex: Maintenance prévue" 
+                  placeholder="e.g.: Scheduled Maintenance" 
                   required 
                   value={formData.title}
                   onChange={e => setFormData({...formData, title: e.target.value})}
@@ -70,7 +70,7 @@ const NotificationsPage = () => {
                 <label className="text-sm font-medium">Message</label>
                 <textarea 
                   className="flex min-h-[100px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                  placeholder="Contenu du message..."
+                  placeholder="Message content..."
                   required
                   value={formData.body}
                   onChange={e => setFormData({...formData, body: e.target.value})}
@@ -82,7 +82,7 @@ const NotificationsPage = () => {
                   {status.message}
                 </div>
               )}
-              <Button type="submit" className="w-full">Diffuser le message</Button>
+              <Button type="submit" className="w-full">Broadcast Message</Button>
             </form>
           </CardContent>
         </Card>
@@ -90,14 +90,14 @@ const NotificationsPage = () => {
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Bell className="w-5 h-5 text-primary" /> Historique des notifications
+              <Bell className="w-5 h-5 text-primary" /> Notification History
             </CardTitle>
-            <CardDescription>Messages envoyés précédemment via la plateforme.</CardDescription>
+            <CardDescription>Previously sent messages via the platform.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {isLoading ? (
-                <p className="text-center py-8 text-muted-foreground">Chargement...</p>
+                <p className="text-center py-8 text-muted-foreground">Loading...</p>
               ) : (
                 notifications.map(notif => (
                   <div key={notif.id} className="p-4 border border-border rounded-lg hover:bg-muted/30 transition-colors">
@@ -110,13 +110,13 @@ const NotificationsPage = () => {
                     <p className="text-sm text-muted-foreground">{notif.body || notif.message}</p>
                     <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
                       <CheckCircle2 className="w-3 h-3 text-green-500" /> 
-                      {new Date(notif.created_at).toLocaleString('fr-FR')}
+                      {new Date(notif.created_at).toLocaleString('en-US')}
                     </div>
                   </div>
                 ))
               )}
               {notifications.length === 0 && (
-                <p className="text-center py-8 text-muted-foreground">Aucune notification envoyée.</p>
+                <p className="text-center py-8 text-muted-foreground">No notifications sent.</p>
               )}
             </div>
           </CardContent>
